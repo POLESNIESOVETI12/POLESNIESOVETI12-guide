@@ -61,9 +61,36 @@ def main():
     except Exception as error:
         print("::warning::YouTube check failed; keeping saved videos (" + type(error).__name__ + ")", file=sys.stderr)
         updated = existing
+    browser_data = {}
+    for guide, video in updated.items():
+        video_id = video.get("id", "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+            continue
+        image_path = ROOT / "assets" / ("video-" + video_id + ".jpg")
+        try:
+            image = None
+            for host in ("i.ytimg.com", "i1.ytimg.com", "img.youtube.com"):
+                try:
+                    request = urllib.request.Request("https://" + host + "/vi/" + video_id + "/hqdefault.jpg", headers={"User-Agent": "POLESNIESOVETI12-guide/1.0"})
+                    with urllib.request.urlopen(request, timeout=15) as response:
+                        image = response.read(2_000_001)
+                    break
+                except Exception:
+                    continue
+            if image is None:
+                raise OSError("Thumbnail hosts unavailable")
+            if not image.startswith(b"\xff\xd8") or len(image) > 2_000_000:
+                raise ValueError("Invalid thumbnail")
+            image_path.write_bytes(image)
+        except Exception as error:
+            print("::warning::Thumbnail refresh failed; retaining cached image (" + type(error).__name__ + ")", file=sys.stderr)
+        browser_data[guide] = dict(video)
+        if image_path.exists():
+            browser_data[guide]["thumbnail"] = "./assets/" + image_path.name
     payload = json.dumps(updated, ensure_ascii=False, indent=2, sort_keys=True)
     data_path.write_text(payload + "\n", encoding="utf-8")
-    (ROOT / "assets/videos.js").write_text("window.GUIDE_VIDEOS = " + payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029") + ";\n", encoding="utf-8")
+    browser_payload = json.dumps(browser_data, ensure_ascii=False, indent=2, sort_keys=True)
+    (ROOT / "assets/videos.js").write_text("window.GUIDE_VIDEOS = " + browser_payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029") + ";\n", encoding="utf-8")
     print("Video bindings: " + ", ".join(sorted(updated)))
 
 
