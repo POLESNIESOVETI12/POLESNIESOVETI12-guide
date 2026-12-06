@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RU VPS: 3x-ui, Nginx и VLESS + REALITY.</title>
+<style>
+  :root { color-scheme:dark; --paper:#0e0d0c; --surface:#191613; --ink:#fff7ed; --muted:#cbbdb0; --border:#423126; --accent:#ff963e; --glow:#ffb55d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+  header { position:relative; overflow:hidden; padding:clamp(1.7rem,6vw,3.5rem) 0 2.15rem; border-bottom:1px solid #793d1c; background:radial-gradient(ellipse at 84% 76%,#84380765,transparent 52%),linear-gradient(124deg,#100e0d 30%,#1d100a 100%); }
+  header::after { position:absolute; right:-10%; bottom:-10.5rem; width:69%; height:13rem; border:2px solid #fa6a22; border-radius:50%; box-shadow:0 0 26px #f96b1d9c,inset 0 0 15px #ed611075; transform:rotate(-12deg); content:""; pointer-events:none; }
+  header .wrap { position:relative; z-index:1; }
+  .wrap { width:min(880px,calc(100% - 2rem)); margin:auto; }
+  h1 { font-size:clamp(2.25rem,6vw,4.25rem); line-height:1.03; margin:0; letter-spacing:-.055em; }
+  h2 { font-size:clamp(1.45rem,4vw,2.05rem); line-height:1.17; margin:0 0 .8rem; letter-spacing:-.025em; }
+  h3 { font-size:1.15rem; margin:1.45rem 0 .6rem; }
+  header p { max-width:42rem; margin:1rem 0; color:#e8d9cc; }
+  header nav { display:flex; gap:.45rem .65rem; flex-wrap:wrap; margin-top:1.25rem; }
+  header nav a { padding:.3rem .7rem; border:1px solid #6a4029; border-radius:999px; background:#21150f; color:#ffdcc1; font-size:.9rem; text-decoration:none; }
+  header nav a:hover { background:#3e2316; border-color:var(--accent); }
+  .channel-link { display:inline-flex; align-items:center; gap:.55rem; min-height:2.65rem; margin-bottom:1.05rem; padding:.4rem .8rem; border:1px solid #68402c; border-radius:999px; background:#221611; color:var(--ink); font-size:.9rem; font-weight:700; text-decoration:none; }
+  .channel-link:hover { background:#3e2316; border-color:var(--accent); }
+  .channel-link svg { flex:none; width:1.5rem; height:1.06rem; }
+  a { color:var(--glow); text-underline-offset:.2em; }
+  main { padding-block:1.4rem 3rem; }
+  section { margin-bottom:1rem; padding:clamp(1rem,4vw,2rem); background:var(--surface); border:1px solid var(--border); border-radius:.65rem; }
+  p { margin:.55rem 0; }
+  ul,ol { padding-left:1.4rem; }
+  li { margin:.32rem 0; }
+  label { display:block; margin:.8rem 0 .3rem; font-weight:650; }
+  input,textarea { width:100%; min-width:0; font:inherit; border:1px solid #835638; border-radius:.3rem; padding:.5rem .65rem; background:#100e0c; color:var(--ink); }
+  input::placeholder,textarea::placeholder { color:#ae9c8e; }
+  input { max-width:30rem; }
+  textarea { min-height:11rem; resize:vertical; font:.88rem/1.5 ui-monospace,Consolas,monospace; }
+  code { font:.9em/1.45 ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
+  table { width:100%; border-collapse:collapse; margin:.9rem 0; }
+  th,td { text-align:left; padding:.5rem .55rem; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+  th { background:#322116; }
+  .snippet { margin:.8rem 0 1rem; background:#100e0c; color:#f9eddd; border:1px solid var(--border); border-radius:.45rem; overflow:hidden; }
+  .snippet-head { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.6rem .75rem; border-bottom:1px solid var(--border); font-size:.88rem; }
+  button { font:700 .87rem system-ui,sans-serif; color:#261204; background:var(--accent); border:0; padding:.55rem .7rem; border-radius:.3rem; cursor:pointer; }
+  button:hover { background:var(--glow); }
+  pre { margin:0; padding:.85rem; overflow:auto; max-height:25rem; font:.85rem/1.55 ui-monospace,Consolas,monospace; }
+  .note { color:var(--muted); font-size:.93rem; }
+  .result { padding:.7rem .9rem; border-left:3px solid var(--accent); background:#2c1d12; }
+  .alert { min-height:1.4em; color:#ffab96; font-size:.92rem; }
+  summary { cursor:pointer; font-weight:650; }
+  :focus-visible { outline:3px solid var(--glow); outline-offset:3px; }
+.hub-return{max-width:1180px;margin:auto;padding:16px 28px}.hub-return a{display:inline-flex;align-items:center;gap:8px;color:#cbbdb0;font:13px/1.5 system-ui,sans-serif;text-decoration:none}.hub-return a:hover{color:#ff963e}.hub-return a:focus-visible{outline:2px solid #ff963e;outline-offset:5px}@media(max-width:760px){.hub-return{padding:14px 18px}}
+</style>
+</head>
+<body>
+<div class="hub-return"><a href="./index.html">← Все гайды</a></div>
+<header>
+  <div class="wrap">
+    <a class="channel-link" href="https://www.youtube.com/channel/UCfKTWnvNx7mfXKoyrQqJdxQ/" aria-label="Полезные советы на YouTube">
+      <svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true" focusable="false">
+        <rect width="24" height="17" rx="4.5" fill="#ff0033"/>
+        <path d="M9.5 4.25 16 8.5l-6.5 4.25z" fill="#fff"/>
+      </svg>
+      <span>Полезные советы</span>
+    </a>
+    <h1>3x-ui, Nginx и VLESS + REALITY</h1>
+    <p>Один российский VPS на Ubuntu 24.04 и свой домен. На публичном <strong>443</strong> работает вход 3x-ui. Обычный браузер по тому же адресу откроет ваш сайт из Nginx.</p>
+    <nav aria-label="Аренда домена и серверов">
+      <a href="https://play2go.cloud/?ref_id=m1o4quWG0sE" target="_blank" rel="sponsored noopener noreferrer">Аренда домена и зарубежного VPS <span aria-hidden="true">↗</span></a>
+      <a href="https://rdp-onedash.ru/r/2d826e1" target="_blank" rel="sponsored noopener noreferrer">Аренда RU VPS <span aria-hidden="true">↗</span></a>
+      <a href="https://giknet.com/p/p568c1j" target="_blank" rel="sponsored noopener noreferrer">VPN ОБХОД БЕЛЫХ СПИСКОВ <span aria-hidden="true">↗</span></a>
+    </nav>
+    <nav aria-label="Шаги инструкции">
+      <a href="#panel-step">1. 3x-ui</a><a href="#nginx-step">2. Nginx и сайт</a><a href="#reality-step">3. VLESS + REALITY</a>
+      <a href="#firewall-step">4. Порты и UFW</a>
+      <a href="https://github.com/hydraponique/roscomvpn-routing" target="_blank" rel="noopener noreferrer">Настройка маршрутизации и DNS <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="panel-step">
+    <h2>1. Установить 3x-ui</h2>
+    <p>Подключитесь по SSH к RU VPS. Запустите официальный установщик. Для панели выберите отдельный порт, например <code>2053</code>. Вход на <code>443</code> создадим в шаге 3.</p>
+    <div data-command="install-3xui" data-label="RU VPS · установить и запустить 3x-ui"></div>
+    <p class="result"><strong>Дальше, когда:</strong> команда показала <code>active</code>. Сохраните адрес, путь, логин и пароль панели из вывода установщика. Если панель работает без TLS, открывайте её через SSH-туннель.</p>
+  </section>
+
+  <section id="nginx-step">
+    <h2>2. Настроить Nginx и свой сайт</h2>
+    <h3>Направить домен на RU VPS</h3>
+    <p>В панели DNS добавьте <strong>A-запись с публичным IPv4 российского VPS</strong>. Для основного домена имя записи обычно <code>@</code>, для поддомена <code>site.my-domain.example</code> — <code>site</code>. Если уже есть запись AAAA, она должна вести на рабочий IPv6 этого же VPS.</p>
+    <label for="domain">Ваш домен</label>
+    <input id="domain" type="text" placeholder="my-domain.example" spellcheck="false" autocapitalize="none" aria-describedby="domain-hint domain-error">
+    <p class="note" id="domain-hint">Введите только имя, без <code>https://</code> и пути. Для кириллицы используйте Punycode. Команды ниже подставят это имя автоматически.</p>
+    <p class="alert" id="domain-error" aria-live="polite"></p>
+    <div data-command="dns" data-label="RU VPS · проверить DNS"></div>
+    <p class="result"><strong>Дальше, когда:</strong> команда показала публичный IPv4 вашего RU VPS.</p>
+    <h3>Установить Nginx и добавить HTTP-конфигурацию</h3>
+    <p>Nginx обслуживает публичный <code>80/TCP</code> для сайта и проверки сертификата. Для HTTPS он будет слушать только <code>127.0.0.1:8443</code>. Если эти адреса уже заняты, проверьте процессы перед настройкой.</p>
+    <div data-command="install" data-label="RU VPS · установить пакеты и запустить Nginx"></div>
+    <p>Проверьте, что установка завершилась строкой <code>active</code>. Затем добавьте конфигурацию для <code data-domain>my-domain.example</code>. Команда создаёт отдельный файл для домена и проверяет синтаксис перед применением.</p>
+    <div data-command="nginx" data-label="RU VPS · добавить конфигурацию домена"></div>
+    <p class="result"><strong>Дальше, когда:</strong> в выводе Nginx есть <code>syntax is ok</code> и <code>test is successful</code>. Сообщение <code>Config already exists</code> означает, что для этого домена уже есть конфигурация и её нужно проверить перед продолжением.</p>
+    <h3>Поставить свою HTML-страницу</h3>
+    <p>Вставьте свой HTML в поле или измените короткий пример. Нажмите «Копировать» под полем и вставьте весь блок в SSH. Он запишет <code>/var/www/<span data-domain>my-domain.example</span>/index.html</code> и сохранит прежний файл в <code>/var/backups</code>, если он был.</p>
+    <label for="site-html">HTML вашей страницы</label>
+    <textarea id="site-html" wrap="off" spellcheck="false">&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Мой сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Мой сайт&lt;/h1&gt;
+  &lt;p&gt;Добро пожаловать!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+    <p class="alert" id="html-error" aria-live="polite"></p>
+    <div data-command="site" data-label="RU VPS · сохранить свой index.html"></div>
+    <div data-command="http-check" data-label="RU VPS · проверить сайт локально"></div>
+    <p class="result"><strong>Дальше, когда:</strong> локальная проверка вернула <code>HTTP 200</code>, а страница открывается по <code>http://<span data-domain>my-domain.example</span>/</code> с другого устройства. Если браузер сам меняет схему на HTTPS, проверьте HTTP в приватном окне или командой <code>curl -I http://ВАШ-ДОМЕН/</code> с компьютера.</p>
+    <h3>Выпустить сертификат и включить локальный HTTPS</h3>
+    <p>Certbot проверит домен через Nginx на <code>80/TCP</code>. При первом запуске он попросит почту и согласие с условиями. После выпуска добавьте отдельную HTTPS-конфигурацию на <code>127.0.0.1:8443</code>.</p>
+    <div data-command="certificate" data-label="RU VPS · выпустить сертификат Let's Encrypt"></div>
+    <div data-command="local-tls" data-label="RU VPS · включить локальный HTTPS Nginx"></div>
+    <div data-command="local-check" data-label="RU VPS · проверить Nginx на локальном 8443"></div>
+    <div data-command="renew" data-label="RU VPS · настроить и проверить автопродление"></div>
+    <p class="result"><strong>Дальше, когда:</strong> локальный тест показал <code>Nginx: HTTP 200</code>. Публичный HTTPS проверим после создания входа.</p>
+  </section>
+
+  <section id="reality-step">
+    <h2>3. Создать VLESS + REALITY на своём домене</h2>
+    <p>В панели 3x-ui откройте <strong>«Входящие подключения» → «Добавить»</strong>. Укажите параметры из таблицы. Поле <strong>SNI</strong> содержит только доменное имя. Поле <strong>«Цель»</strong> указывает на локальный Nginx.</p>
+    <table>
+      <thead><tr><th>Поле в панели</th><th>Значение</th></tr></thead>
+      <tbody>
+        <tr><td>Протокол</td><td><code>VLESS</code></td></tr>
+        <tr><td>Адрес прослушивания / порт</td><td>Адрес оставить пустым, порт <code>443</code></td></tr>
+        <tr><td>Транспорт</td><td><code>TCP</code> / <code>RAW</code></td></tr>
+        <tr><td>Безопасность</td><td><code>REALITY</code></td></tr>
+        <tr><td>Цель / Target / Dest</td><td><code>127.0.0.1:8443</code></td></tr>
+        <tr><td>SNI / Server Names</td><td><code data-domain>my-domain.example</code></td></tr>
+        <tr><td>Xver</td><td><code>0</code></td></tr>
+        <tr><td>Flow клиента</td><td><code>xtls-rprx-vision</code></td></tr>
+      </tbody>
+    </table>
+    <p>Сгенерируйте ключи REALITY и Short ID. Добавьте клиента и сохраните вход. В экспортированном профиле в поле адреса используйте свой домен <code data-domain>my-domain.example</code> или публичный IP этого VPS. SNI в обоих случаях — <code data-domain>my-domain.example</code>.</p>
+    <p class="note">Оставьте цель <code>127.0.0.1:8443</code>. Цель с вашим доменом на <code>:443</code> вернёт запрос на тот же вход Xray и может вызвать таймаут.</p>
+    <div data-command="check-443" data-label="RU VPS · проверить публичный вход 443 локально"></div>
+    <p class="result"><strong>Готово, когда:</strong> Xray слушает <code>443</code>, тест показывает <code>Через Xray: HTTP 200</code>, а сайт <code>https://<span data-domain>my-domain.example</span>/</code> открывается с другого устройства без VPN. Затем отдельно проверьте подключение с экспортированным VLESS-профилем.</p>
+    <details>
+      <summary>Если сайт не открывается</summary>
+      <ul>
+        <li><strong>Открывается стандартная страница Nginx.</strong> Проверьте, что заходите по домену и что IP в шаге 1 совпадает с IP RU VPS.</li>
+        <li><strong>Certbot не смог подтвердить домен.</strong> Сначала проверьте DNS и доступность HTTP снаружи. В сообщении Certbot ищите домен и причину отказа.</li>
+        <li><strong>На 8443 есть ответ, а 443 зависает.</strong> Сверьте цель, SNI и Xver по таблице.</li>
+        <li><strong>Ошибка <code>address already in use</code>.</strong> Команда ниже покажет, какие процессы слушают <code>80</code>, <code>443</code> и <code>8443</code>.</li>
+      </ul>
+      <div data-command="ports" data-label="RU VPS · проверить порты и конфигурацию"></div>
+    </details>
+    <p class="note">Документация <a href="https://github.com/MHSanaei/3x-ui">3x-ui</a>, <a href="https://nginx.org/en/docs/http/request_processing.html">Nginx</a>, <a href="https://letsencrypt.org/docs/challenge-types/">Let's Encrypt</a> и <a href="https://xtls.github.io/en/config/transports/reality.html">REALITY</a>.</p>
+  </section>
+  <section id="firewall-step">
+    <h2>4. Закрыть лишние порты на RU VPS</h2>
+    <p>Выполняйте, если UFW установлен и SSH работает на порту <code>22/tcp</code>. Порты <code>22/tcp</code>, <code>80/tcp</code> и <code>443/tcp</code> уже включены в команду.</p>
+    <label for="firewall-ports">Дополнительные порты, в том числе для панели 3x-ui</label>
+    <input id="firewall-ports" type="text" placeholder="52211, 8080/tcp, 8443/udp" spellcheck="false" autocapitalize="none" aria-describedby="firewall-ports-hint firewall-ports-error">
+    <p id="firewall-ports-hint" class="note">Введите порты через запятую или пробел. Если указать только номер, будет использован TCP. Для UDP добавьте <code>/udp</code>. Поле можно оставить пустым.</p>
+    <p id="firewall-ports-error" class="alert" aria-live="polite" hidden></p>
+    <div data-command="firewall-short" data-label="RU VPS · открыть порты и включить UFW"></div>
+    <p class="note">Оставьте текущую SSH-сессию открытой и проверьте вход в новом окне. Команда сохраняет ранее добавленные правила UFW.</p>
+  </section>
+  <noscript><p>Включите JavaScript в браузере, чтобы увидеть команды с вашим доменом.</p></noscript>
+</main>
+
+<script type="application/json" id="command-data">{"install-3xui":"(\n  set -e\n  sudo apt update\n  sudo apt install -y ca-certificates curl\n  installer=\"$(mktemp)\"\n  trap 'rm -f -- \"$installer\"' EXIT\n  curl -fsSL https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh -o \"$installer\"\n  sudo bash \"$installer\"\n  sudo systemctl is-active x-ui\n)","dns":"getent ahostsv4 '__DOMAIN__'","install":"sudo apt update &&\nsudo apt install -y nginx curl certbot &&\nsudo systemctl enable --now nginx &&\nsudo systemctl is-active nginx","nginx":"sudo bash -s -- '__DOMAIN__' \u003c\u003c'SETUP'\nset -euo pipefail\ndomain=\"$1\"\nsite=\"/var/www/$domain\"\nconfig=\"/etc/nginx/sites-available/$domain\"\nenabled=\"/etc/nginx/sites-enabled/$domain\"\n\nif [ -e \"$config\" ] || [ -L \"$config\" ] || [ -e \"$enabled\" ] || [ -L \"$enabled\" ]; then\n  printf 'Config already exists. Check %s and %s\\n' \"$config\" \"$enabled\" >&2\n  exit 1\nfi\n\ninstall -d -m 0755 \"$site/.well-known/acme-challenge\"\ncat >\"$config\" \u003c\u003cNGINX\nserver {\n    listen 80;\n    listen [::]:80;\n    server_name $domain;\n\n    root $site;\n    index index.html;\n\n    location ^~ /.well-known/acme-challenge/ {\n        try_files \\$uri =404;\n    }\n\n    location / {\n        try_files \\$uri \\$uri/ =404;\n    }\n}\nNGINX\nln -s \"$config\" \"$enabled\"\nif ! nginx -t; then\n  rm -f -- \"$enabled\"\n  printf 'Config not activated. Check %s\\n' \"$config\" >&2\n  exit 1\nfi\nsystemctl reload nginx\nSETUP","site":"sudo bash -s -- '__DOMAIN__' \u003c\u003c'__SETUP_END__'\nset -euo pipefail\nsite=\"/var/www/$1\"\ninstall -d -m 0755 \"$site\" /var/backups\ntmp=\"$(mktemp \"$site/.site-index.XXXXXX\")\"\ntrap 'rm -f -- \"$tmp\"' EXIT\ncat >\"$tmp\" \u003c\u003c'__HTML_END__'\n__SITE_HTML__\n__HTML_END__\nif [ -f \"$site/index.html\" ]; then\n  backup=\"$(mktemp \"/var/backups/$1-index.XXXXXX\")\"\n  cp -p -- \"$site/index.html\" \"$backup\"\n  printf 'Backup: %s\\n' \"$backup\"\nfi\nchmod 0644 \"$tmp\"\nmv -fT -- \"$tmp\" \"$site/index.html\"\nprintf 'Installed: %s\\n' \"$site/index.html\"\n__SETUP_END__","http-check":"curl --noproxy '*' -fsS --max-time 10 \\\n  --resolve '__DOMAIN__:80:127.0.0.1' \\\n  -o /dev/null -w 'HTTP %{http_code}\\n' \\\n  'http://__DOMAIN__/' ","certificate":"sudo certbot certonly --webroot \\\n  -w '/var/www/__DOMAIN__' \\\n  --cert-name '__DOMAIN__' -d '__DOMAIN__' ","local-tls":"sudo bash -s -- '__DOMAIN__' \u003c\u003c'SETUP'\nset -euo pipefail\ndomain=\"$1\"\ncert=\"/etc/letsencrypt/live/$domain\"\nconfig=\"/etc/nginx/sites-available/$domain-local-tls\"\nenabled=\"/etc/nginx/sites-enabled/$domain-local-tls\"\ntest -r \"$cert/fullchain.pem\"\ntest -r \"$cert/privkey.pem\"\n\nif [ -e \"$config\" ] || [ -L \"$config\" ] || [ -e \"$enabled\" ] || [ -L \"$enabled\" ]; then\n  printf 'Config already exists. Check %s and %s\\n' \"$config\" \"$enabled\" >&2\n  exit 1\nfi\n\ncat >\"$config\" \u003c\u003cNGINX\nserver {\n    listen 127.0.0.1:8443 ssl http2;\n    server_name $domain;\n\n    ssl_certificate     $cert/fullchain.pem;\n    ssl_certificate_key $cert/privkey.pem;\n    ssl_protocols TLSv1.2 TLSv1.3;\n\n    root /var/www/$domain;\n    index index.html;\n    location / {\n        try_files \\$uri \\$uri/ =404;\n    }\n}\nNGINX\nln -s \"$config\" \"$enabled\"\nif ! nginx -t; then\n  rm -f -- \"$enabled\"\n  printf 'Config not activated. Check %s\\n' \"$config\" >&2\n  exit 1\nfi\nsystemctl reload nginx\nSETUP","local-check":"curl --noproxy '*' -fsS --max-time 10 \\\n  --resolve '__DOMAIN__:8443:127.0.0.1' \\\n  -o /dev/null -w 'Nginx: HTTP %{http_code}\\n' \\\n  'https://__DOMAIN__:8443/' ","renew":"sudo bash \u003c\u003c'SETUP'\nset -euo pipefail\ninstall -d -m 0755 /etc/letsencrypt/renewal-hooks/deploy\ncat >/etc/letsencrypt/renewal-hooks/deploy/reload-site-nginx \u003c\u003c'HOOK'\n#!/bin/sh\nset -eu\nnginx -t\nsystemctl reload nginx\nHOOK\nchmod 0755 /etc/letsencrypt/renewal-hooks/deploy/reload-site-nginx\nsystemctl enable --now certbot.timer\ncertbot renew --cert-name '__DOMAIN__' --dry-run\nSETUP","check-443":"sudo ss -ltnp '( sport = :443 )'\ncurl --noproxy '*' -fsS --max-time 10 \\\n  --resolve '__DOMAIN__:443:127.0.0.1' \\\n  -o /dev/null -w 'Через Xray: HTTP %{http_code}\\n' \\\n  'https://__DOMAIN__/' ","ports":"sudo ss -ltnp '( sport = :80 or sport = :443 or sport = :8443 )'\nsudo nginx -t\nsudo systemctl is-active x-ui","firewall-short":"sudo ufw allow 22/tcp && sudo ufw allow 80/tcp && sudo ufw allow 443/tcp && sudo ufw default deny incoming && sudo ufw --force enable && sudo ufw status numbered"}</script>
+<script>
+  const commands = JSON.parse(document.querySelector('#command-data').textContent);
+  const domain = document.querySelector('#domain');
+  const html = document.querySelector('#site-html');
+  const domainError = document.querySelector('#domain-error');
+  const htmlError = document.querySelector('#html-error');
+  const firewallPorts = document.querySelector('#firewall-ports');
+  const firewallPortsError = document.querySelector('#firewall-ports-error');
+  const rows = [];
+  const host = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+  const reserved = /(?:^|\.)(?:example(?:\.(?:com|net|org))?|invalid|test|localhost)$/i;
+
+  function domainName() {
+    const name = domain.value.trim().toLowerCase();
+    return host.test(name) && !reserved.test(name) ? name : '';
+  }
+
+  function firewallCommand() {
+    const basePorts = new Set(['22/tcp', '80/tcp', '443/tcp']);
+    const extraPorts = new Set();
+
+    for (const entry of firewallPorts.value.split(/[\s,]+/).filter(Boolean)) {
+      const match = /^(\d{1,5})(?:\/(tcp|udp))?$/i.exec(entry);
+      if (!match || Number(match[1]) < 1 || Number(match[1]) > 65535) return '';
+      const port = Number(match[1]) + '/' + (match[2] || 'tcp').toLowerCase();
+      if (!basePorts.has(port)) extraPorts.add(port);
+    }
+
+    const extraRules = [...extraPorts].map(port => 'sudo ufw allow ' + port + ' && ').join('');
+    return commands['firewall-short'].replace('sudo ufw default deny incoming', extraRules + 'sudo ufw default deny incoming') + '\n';
+  }
+
+  function command(name) {
+    if (name === 'firewall-short') return firewallCommand();
+    let text = commands[name].replaceAll('__DOMAIN__', domainName() || 'my-domain.example');
+    if (name === 'site') {
+      const source = html.value.replace(/\r\n?/g, '\n');
+      const lines = new Set(source.split('\n'));
+      function delimiter(marker) {
+        while (lines.has(marker)) marker += '_';
+        return marker;
+      }
+      text = text.replaceAll('__SETUP_END__', delimiter('SITE_SETUP'))
+        .replaceAll('__HTML_END__', delimiter('SITE_HTML'))
+        .replace('__SITE_HTML__', () => source.replace(/\n$/, ''));
+    }
+    return text.trimEnd() + '\n';
+  }
+
+  async function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+    document.body.append(area);
+    area.select();
+    try { return document.execCommand('copy'); }
+    finally { area.remove(); }
+  }
+
+  for (const node of document.querySelectorAll('[data-command]')) {
+    const name = node.dataset.command;
+    node.className = 'snippet';
+    const head = document.createElement('div');
+    head.className = 'snippet-head';
+    const label = document.createElement('span');
+    label.textContent = node.dataset.label;
+    const button = document.createElement('button');
+    button.type = 'button';
+    const pre = document.createElement('pre');
+    head.append(label, button);
+    node.append(head, pre);
+    rows.push({ name, button, pre });
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      if (commands[name].includes('__DOMAIN__') && !domainName()) {
+        domainError.textContent = 'Введите свой действующий домен.';
+        domain.focus();
+        return;
+      }
+      if (name === 'site' && !html.value.trim()) {
+        htmlError.textContent = 'Вставьте HTML вашей страницы.';
+        html.focus();
+        return;
+      }
+      try {
+        if (!await copy(command(name))) throw new Error();
+        button.textContent = 'Скопировано';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = 'Нажмите Ctrl+C';
+      }
+    });
+  }
+
+  function render() {
+    domainError.textContent = '';
+    htmlError.textContent = '';
+    for (const element of document.querySelectorAll('[data-domain]')) {
+      element.textContent = domainName() || 'my-domain.example';
+    }
+    for (const { name, button, pre } of rows) {
+      button.textContent = 'Копировать';
+      const preview = command(name);
+      if (name === 'firewall-short') {
+        const invalid = !preview;
+        button.disabled = invalid;
+        pre.hidden = invalid;
+        firewallPortsError.hidden = !invalid;
+        firewallPortsError.textContent = invalid ? 'Укажите порты от 1 до 65535. Пример: 52211, 8443/udp.' : '';
+        firewallPorts.setAttribute('aria-invalid', String(invalid));
+      }
+      pre.textContent = preview;
+    }
+  }
+
+  domain.addEventListener('input', render);
+  html.addEventListener('input', render);
+  firewallPorts.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,2628 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ghostlane: установка и подключение</title>
+<style>
+[hidden]{display:none!important}.service-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:24px}.service-option{display:flex;align-items:flex-start;gap:12px;padding:20px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--code)}.service-option:has(input:checked){border-color:var(--accent);background:var(--soft)}.service-option input{width:20px;height:20px;min-height:20px;flex-shrink:0;accent-color:var(--accent);margin-top:4px}.service-option strong,.service-option small{display:block}.service-option small{font-weight:400;color:var(--muted);margin-top:5px}.room-help{margin:12px 0 20px;font-size:14px}.room-help summary{color:var(--accent);cursor:pointer}.room-help ol{padding-left:20px}@media(min-width:1001px){.profiles[data-count="1"]{grid-template-columns:1fr}.profiles[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}}.installation-params{margin:20px 0}
+
+:root{color-scheme:light;--bg:#f6f7f5;--paper:#fff;--ink:#172b2a;--muted:#526563;--line:#d7e1dd;--accent:#116b59;--soft:#eaf4ef;--code:#122727;--codeink:#e7f2ef;--error:#ad3030}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}button,input{font:inherit}button{cursor:pointer;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:600;line-height:1.35}button:hover:enabled{border-color:var(--accent);background:var(--soft)}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.primary:hover:enabled{background:#0b5749}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e6aa36;outline-offset:3px}input{width:100%;min-width:0;border:1px solid #acbfb7;border-radius:8px;padding:10px 12px;background:var(--paper);color:var(--ink);line-height:1.4}input[aria-invalid=true]{border-color:var(--error)}label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}p{margin:12px 0}h1{font-size:clamp(32px,5vw,52px);line-height:1.13;letter-spacing:-.035em;margin:16px 0 20px;max-width:780px}h2{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:0 0 20px}h3{font-size:19px;line-height:1.35;margin:26px 0 8px}li{margin:8px 0}ol,ul{padding-left:24px}code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:13px}pre{margin:0;padding:20px;overflow-x:auto;background:var(--code);color:var(--codeink);line-height:1.65;tab-size:2}pre code{font-size:13px}section{scroll-margin-top:90px}header{background:var(--paper);border-bottom:1px solid var(--line)}.wrap{max-width:1240px;padding:0 28px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:70px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.wordmark{font-size:21px;font-weight:750;letter-spacing:-.035em}.top small{color:var(--muted);font-size:13px;margin-left:12px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hero{padding-top:48px;padding-bottom:36px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.lead{font-size:19px;color:var(--muted);max-width:790px}.meta{font-size:13px;color:var(--muted)}.quicklinks{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:22px;font-size:14px}.setup{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:36px}.setup-head{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.setup h2{margin-bottom:10px}.setup p{max-width:800px}.subtle{font-size:14px;color:var(--muted)}.network-fields{display:grid;grid-template-columns:2fr 1fr;gap:18px;max-width:680px;margin:22px 0}.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0}.profile{min-width:0;border-top:3px solid var(--accent);padding-top:14px}.profile h3{margin:0 0 2px}.transport{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);margin-bottom:20px}.field{margin-bottom:14px}.keyrow{display:flex;gap:7px}.keyrow input{font-family:ui-monospace,Consolas,monospace;font-size:14px}.keyrow button{padding:7px 10px;flex-shrink:0}.field-hint{font-size:12px;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}.error{font-size:12px;color:var(--error);min-height:20px;margin-top:5px}.form-footer{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}#ready-status{font-size:14px;color:var(--muted)}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:38px;align-items:start}.sidebar{position:sticky;top:24px;font-size:13px;line-height:1.4}.sidebar strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}.sidebar a{display:block;text-decoration:none;padding:7px 0;color:var(--muted);border-bottom:1px solid var(--line)}.sidebar a:hover{color:var(--accent)}.guide-section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px;margin-bottom:22px;min-width:0}.note{border-left:3px solid var(--accent);background:var(--soft);padding:14px 18px;font-size:14px;margin:20px 0}.codeblock{border-radius:9px;overflow:hidden;margin:20px 0;border:1px solid var(--line)}.codehead{padding:9px 12px;background:#edf2ef;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;line-height:1.4}.codehead button{font-size:12px;padding:5px 9px;min-height:32px}.codehead span{overflow-wrap:anywhere}.linklist{list-style:none;padding:0}.linklist li{padding:9px 0;border-bottom:1px solid var(--line)}.linklist small{display:block;font-size:12px;overflow-wrap:anywhere;color:var(--muted)}footer{padding:26px 0 45px;color:var(--muted);font-size:13px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;box-shadow:0 8px 32px #0002;z-index:5;max-width:calc(100% - 32px);width:max-content;font-size:14px}#toast[hidden]{display:none}.checklabel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:400;margin:8px 0}.checklabel input{width:16px;min-height:16px}.noscript{padding:20px;background:#fff2c9}.inline-code{background:#edf2ef;padding:1px 5px;border-radius:3px}.manual-copy{position:fixed;inset:10%;z-index:20;background:white;border:2px solid var(--accent);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}.manual-copy textarea{width:100%;flex:1;font:14px/1.5 monospace;padding:12px;resize:none}.manual-copy[hidden]{display:none}
+@media(max-width:1000px){.profiles{grid-template-columns:1fr}.profile{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.profile h3,.profile .transport{grid-column:1/-1}.layout{grid-template-columns:180px minmax(0,1fr);gap:22px}.setup{padding:24px}}
+@media(max-width:760px){.wrap{padding-left:18px;padding-right:18px}.hero{padding-top:30px}.top small{display:none}.layout{display:block}.sidebar{position:static;margin-bottom:24px;display:flex;gap:10px;flex-wrap:wrap}.sidebar strong{width:100%;margin-bottom:0}.sidebar a{padding:5px 0;font-size:12px}.profile{display:block}.network-fields{grid-template-columns:1fr}.guide-section{padding:22px 18px}.setup{padding:22px 18px}h2{font-size:23px}.codehead{align-items:flex-start}pre{padding:16px}.keyrow{flex-wrap:wrap}.keyrow input{flex:1 1 190px}.lead{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:black;font-size:11pt}.wrap{max-width:none;padding:0}.top,.setup,.sidebar,.actions,.quicklinks,.codehead button,#toast,.manual-copy{display:none!important}.hero{padding:0 0 20px}h1{font-size:30pt}.layout{display:block}.guide-section{border:none;border-radius:0;padding:0;margin-bottom:28px}.codeblock{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f2f2;color:black;font-size:9pt}.note{background:#f5f5f5;color:black}a{color:black}footer{padding-bottom:0}}
+
+/* Оформление гайда «Полезные советы». */
+:root{color-scheme:dark;--bg:#0e0d0c;--paper:#191613;--ink:#fff7ed;--muted:#cbbdb0;--line:#423126;--accent:#ff963e;--soft:#2c1d12;--code:#100e0c;--codeink:#f9eddd;--error:#ffab96}
+html{scroll-padding-top:28px}
+body{background:var(--bg)}
+.wrap{max-width:1180px}
+header{background:#12100e;border-bottom-color:#49301f}
+.top{min-height:78px}
+.wordmark{color:#fff3e5}
+.wordmark::before{content:"";display:inline-block;width:9px;height:9px;background:var(--accent);border-radius:50%;margin-right:12px;box-shadow:0 0 18px #ff963e66}
+button{border-radius:6px;border-color:#69442c;background:#21150f;color:#ffdcc1;transition:background .15s,border-color .15s}
+button:hover:enabled{background:#3e2316;border-color:var(--accent)}
+button.primary,.codehead button{background:var(--accent);border-color:var(--accent);color:#261204}
+button.primary:hover:enabled,.codehead button:hover:enabled{background:#ffb55d;color:#261204}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #ffb55d;outline-offset:3px}
+input{background:#100e0c;color:var(--ink);border-color:#835638;border-radius:6px}
+input::placeholder{color:#a99584}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:54px 0 42px;margin-bottom:26px;border-bottom:1px solid #793d1c;background:radial-gradient(ellipse at 86% 76%,#84380765,transparent 58%),linear-gradient(124deg,#100e0d 25%,#25150b 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e0d0c,transparent 72%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:90%;height:160px;right:-20%;bottom:-155px;border:2px solid #fa6a22;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 28px #f96b1d88,inset 0 0 16px #ed611055;pointer-events:none}
+h1{font-size:clamp(36px,5.2vw,64px);line-height:1.04;letter-spacing:-.05em;max-width:850px}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.17}
+h3{color:#fff1df}
+.eyebrow{letter-spacing:.07em;color:#ffb55d}
+.lead{color:#e8d9cc;font-size:18px}
+.meta{color:#bda58e}
+.quicklinks{gap:9px;margin-top:24px}
+.quicklinks a{padding:7px 12px;border:1px solid #6a4029;border-radius:999px;background:#21150f;color:#ffdcc1;text-decoration:none}
+.quicklinks a:hover{background:#3e2316;border-color:var(--accent)}
+.setup,.guide-section{border-radius:10px;border-color:var(--line);box-shadow:0 12px 40px #00000012}
+.setup{padding:28px}
+.profiles{gap:20px}
+.profile{border-top-color:#a5582a}
+.transport{color:#d8aa85}
+.keyrow{flex-wrap:wrap}
+.keyrow input{flex:1 1 155px;width:0;min-width:0}
+.keyrow button{min-height:38px;font-size:12px}
+.field-hint,.error{line-height:1.45}
+.sidebar{top:26px;max-height:calc(100vh - 52px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#69442c transparent}
+.sidebar a{border-bottom-color:#30251d;padding:10px 0}
+.sidebar a:hover{color:#ffb55d}
+.guide-section{padding:28px}
+.note{background:var(--soft);border-left-color:var(--accent);border-radius:0 6px 6px 0;color:#e8d9cc}
+.codeblock{border-radius:7px}
+.codehead{background:#211913;color:#e0c5ad}
+.codehead button{flex-shrink:0}
+pre{max-height:560px;font-size:13px}
+#toast{background:#ffb55d;color:#261204;box-shadow:0 8px 32px #0008}
+.inline-code{background:#2c1d12;color:#ffdcc1}
+.noscript{background:#33200e;color:#ffe5bd;border:1px solid #6a4029;border-radius:8px}
+.manual-copy{background:var(--paper);color:var(--ink);box-shadow:0 0 0 100vmax #0009}
+.manual-copy textarea{background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:6px}
+@media(min-width:1001px){.profiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.top{padding-block:14px}.top .actions{gap:6px}.top .actions button{font-size:12px;padding:8px 10px}.hero{padding-top:32px;padding-bottom:30px}.lead{font-size:17px}.setup,.guide-section{padding:22px 18px}.quicklinks a{font-size:13px}.sidebar{max-height:none;overflow:visible}.sidebar a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#191613}.manual-copy{inset:18px}.profile{display:block}.keyrow input{flex-basis:160px}}
+@media print{body{background:white;color:black}.hero{background:none;border:0}.hero::before,.hero::after{display:none}.eyebrow,.lead,.meta,h3,.note{color:black}.guide-section{box-shadow:none}.codehead{background:#eee;color:black}.note{background:#f5f5f5}.manual-copy{display:none!important}}
+
+
+.layout{display:block}.qr-panel{padding:20px;border-top:1px solid var(--line);background:var(--paper)}.qr-panel canvas{display:block;max-width:100%;width:310px;height:auto;image-rendering:pixelated;background:#fff;border-radius:4px;margin:16px 0}.qr-panel p{max-width:650px;font-size:14px;color:var(--muted)}.codehead .qr-toggle{margin-left:auto;background:var(--paper);color:var(--ink)}.codehead{flex-wrap:wrap}.qr-panel button{font-size:13px}@media print{.qr-panel canvas{width:240px}.qr-panel button,.qr-toggle{display:none!important}}
+
+.device-section>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}.device-section>summary::-webkit-details-marker{display:none}.device-section>summary::after{content:'+';color:var(--accent);font-size:28px;line-height:1}.device-section[open]>summary::after{content:'−'}.device-section>summary h2{margin:0}.device-section[open]>summary{margin-bottom:20px}.device-section>summary:focus-visible{outline:3px solid var(--accent);outline-offset:7px}
+
+/* Просторные карточки сервисов и отдельная проверка прокси. */
+#profile-fields.profiles{display:flex;flex-direction:column;gap:18px;margin:26px 0}.profile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;border:1px solid var(--line);border-radius:12px;padding:24px;background:#120f0d}.profile h3{margin:0;font-size:23px}.profile .transport{margin:5px 0 0;grid-column:1;color:var(--muted);font-size:12px}.profile .room-help{grid-column:1/-1;margin:20px 0}.profile .field{grid-column:1/-1;margin-bottom:16px}.profile .field:last-child{margin-bottom:0}.profile input{padding:13px 14px;min-height:48px}.profile .keyrow{flex-wrap:nowrap;gap:10px}.profile .keyrow input{width:auto;flex:1;min-width:0}.profile .keyrow button{padding:10px 18px;font-size:13px}.error:empty{display:none}.error:not(:empty){margin-top:7px}.service-options{gap:12px}.service-option{border-radius:10px;padding:18px 20px}.service-option:has(input:checked){box-shadow:inset 0 0 0 1px var(--accent);background:#251a12}.service-option strong{font-size:17px}.service-option input{width:20px;height:20px}.setup-head{align-items:center}.setup-head .primary{max-width:100%}.installation-params .network-fields{display:block;max-width:600px}.proxy-options{margin:20px 0;padding:16px 18px;border:1px solid var(--line);border-radius:8px}.proxy-options summary{cursor:pointer;color:var(--accent);font-weight:600}.proxy-options .proxy-port-field{max-width:340px;margin-top:16px}.proxy-options p{font-size:14px;color:var(--muted)}@media(max-width:760px){.profile{padding:18px;display:block}.profile .transport{margin-top:6px}.profile .keyrow{flex-wrap:wrap}.profile .keyrow input{flex:1 1 190px}.profile .keyrow button{flex-grow:1}.setup-head .primary{width:100%;margin-top:6px}}
+
+.connection-card{display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px;align-items:start;padding:24px;border:1px solid var(--line);border-radius:12px;background:#120f0d}.connection-card .connection-qr{padding:0;border:0;background:none;min-width:0}.connection-card canvas{width:280px;max-width:100%;margin:0;border-radius:6px;image-rendering:pixelated}.connection-info{min-width:0;padding:6px 0}.connection-info h3{font-size:28px;line-height:1.2;margin:10px 0 12px}.connection-info p{color:var(--muted);font-size:15px;max-width:560px;margin:0 0 22px}.connection-info .eyebrow{font-size:10px;letter-spacing:.1em}.connection-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.connection-actions button{font-size:13px;min-height:44px;padding:10px 14px}.connection-uri{border-top:1px solid var(--line);padding-top:16px}.connection-uri summary{cursor:pointer;color:var(--accent);font-size:13px}.connection-uri pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;padding:14px;margin-top:12px;border:1px solid var(--line);border-radius:6px;max-height:240px;font-size:12px}.connection-card .error{margin:8px 0 0;font-size:12px}.connection-qr[hidden]{display:none!important}@media(max-width:760px){.connection-card{display:flex;flex-direction:column;gap:22px;padding:18px}.connection-card .connection-qr{align-self:center;width:280px;max-width:100%}.connection-info{width:100%;padding:0}.connection-info h3{font-size:24px}.connection-actions button{flex:1 1 190px}.connection-uri pre code{font-size:11px}}@media print{.connection-card{break-inside:avoid;grid-template-columns:220px minmax(0,1fr);padding:16px}.connection-card canvas{width:220px}.connection-actions{display:none}}
+
+.installation-params .network-fields{display:grid;grid-template-columns:2fr 1fr;gap:18px;max-width:820px}@media(max-width:760px){.installation-params .network-fields{grid-template-columns:1fr}}
+
+.existing-guide{margin-top:24px}.existing-guide>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}.existing-guide>summary::-webkit-details-marker{display:none}.existing-guide>summary::after{content:'+';color:var(--accent);font-size:28px}.existing-guide[open]>summary::after{content:'−'}.existing-guide>summary h2{margin:0}.existing-guide[open]>summary{margin-bottom:20px}.extra-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.extra-fields .wide{grid-column:1/-1}.extra-fields select{width:100%;padding:12px;border:1px solid #835638;border-radius:6px;color:var(--ink);background:var(--code);font:inherit}.extra-fields input{min-height:48px}.extra-keyrow{display:flex;gap:10px}.extra-keyrow input{flex:1;min-width:0}.extra-keyrow button{flex-shrink:0}.existing-guide .extra-status{color:var(--muted);font-size:14px}@media(max-width:760px){.extra-fields{grid-template-columns:1fr}.extra-keyrow{flex-wrap:wrap}.extra-keyrow button{width:100%}}
+
+.quicklinks .youtube-link{display:inline-flex;align-items:center;gap:8px}.youtube-link svg{flex-shrink:0}
+
+.channel-row{margin-bottom:24px}.channel-row .youtube-link{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid #825135;border-radius:999px;background:#211913;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none}.channel-row .youtube-link:hover{border-color:var(--accent);background:#302014}.channel-row .youtube-link svg{color:#ff2461;flex-shrink:0}.channel-row .youtube-link path{fill:#fff}.hero h1{margin-top:0}.referral-links{margin-top:24px}.step-links{margin-top:16px}.resource-links{margin-top:18px;gap:8px 16px}.resource-links a{border:0;background:transparent;border-radius:0;padding:2px 0;color:var(--muted);font-size:12px}.resource-links a:hover{background:transparent;color:var(--accent)}.step-links a[aria-disabled=true]{opacity:.5}.hero{padding-top:42px}@media(max-width:760px){.hero{padding-top:28px}.channel-row{margin-bottom:20px}.referral-links,.step-links{gap:8px}.resource-links{gap:8px 14px}}
+.hub-return{max-width:1180px;margin:auto;padding:16px 28px}.hub-return a{display:inline-flex;align-items:center;gap:8px;color:#cbbdb0;font:13px/1.5 system-ui,sans-serif;text-decoration:none}.hub-return a:hover{color:#ff963e}.hub-return a:focus-visible{outline:2px solid #ff963e;outline-offset:5px}@media(max-width:760px){.hub-return{padding:14px 18px}}
+</style>
+</head>
+<body>
+<div class="hub-return"><a href="./index.html">← Все гайды</a></div>
+
+<main class="wrap">
+  <div class="hero"><div class="channel-row"><a class="youtube-link" href="https://www.youtube.com/@POLESNIESOVETI12" target="_blank" rel="noreferrer noopener" aria-label="YouTube-канал Полезные советы"><svg width="19" height="15" viewBox="0 0 24 18" aria-hidden="true" focusable="false"><rect x="0" y="0" width="24" height="18" rx="5" fill="currentColor"/><path d="M10 5 17 9 10 13Z" fill="#21150f"/></svg><span>Полезные советы</span></a></div><h1>Ghostlane: установка<br>по вашим шагам</h1><p class="lead">Сначала установите сервер. Затем выберите нужные сервисы, вставьте ссылки на комнаты и создайте ключи. Гайд покажет команды только для вашего набора подключений.</p><div class="quicklinks referral-links"><a href="https://play2go.cloud/?ref_id=m1o4quWG0sE" target="_blank" rel="noreferrer noopener">Аренда домена и зарубежного VPS ↗</a><a href="https://rdp-onedash.ru/r/2d826e1" target="_blank" rel="noreferrer noopener">Аренда RU VPS ↗</a><a href="https://giknet.com/p/p568c1j" target="_blank" rel="noreferrer noopener">VPN ОБХОД БЕЛЫХ СПИСКОВ ↗</a></div><nav class="quicklinks step-links" aria-label="Шаги настройки"><a href="#installation" data-guide-step="installation">1. Установка</a><a href="#selection" data-guide-step="selection">2. Выбор сервисов</a><a href="#parameters" data-guide-step="parameters">3. Комнаты и ключи</a><a href="#configs" data-guide-step="configs">4. Конфиги и запуск</a><a href="#connections" data-guide-step="connections">5. Подключение</a></nav><div class="quicklinks resource-links"><a href="https://github.com/ghostlane-project/ghostlane" target="_blank" rel="noreferrer noopener">Проект на GitHub</a><a href="https://github.com/ghostlane-project/ghostlane/releases/latest" target="_blank" rel="noreferrer noopener">Windows и APK</a><a href="https://apps.apple.com/app/id6795355210" target="_blank" rel="noreferrer noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=org.proofkit.app" target="_blank" rel="noreferrer noopener">Google Play</a><a href="https://my.mts-link.ru/" target="_blank" rel="noreferrer noopener">МТС Линк</a><a href="https://dion.vc/" target="_blank" rel="noreferrer noopener">DION</a><a href="https://kontur.ru/talk" target="_blank" rel="noreferrer noopener">Контур Толк</a></div></div>
+  <noscript><div class="noscript">Для подстановки параметров и генерации ключей нужен JavaScript. Можно использовать приложенную текстовую версию гайда.</div></noscript>
+  <div id="installation-guide"></div>
+  <section class="setup" id="selection" aria-labelledby="selection-title">
+    <div class="eyebrow">Шаг 2 · Ваш набор</div><h2 id="selection-title">Выберите сервисы</h2>
+    <p class="subtle">Отметьте один или несколько сервисов. Поля, конфиги, команды запуска и клиентские строки появятся только для выбранных вариантов. Выбор можно изменить в любой момент.</p>
+    <div class="service-options" id="service-options"></div>
+    <p id="selection-status" role="status" aria-live="polite">Пока ничего не выбрано.</p>
+  </section>
+  <section class="setup" id="parameters" aria-labelledby="setup-title" hidden>
+    <div class="setup-head"><div><div class="eyebrow">Шаг 3 · Комнаты и ключи</div><h2 id="setup-title">Вставьте ссылки и создайте ключи</h2></div><button id="generate-missing" class="primary" type="button">Создать ключи для выбранных сервисов</button></div>
+    <p class="subtle">Создайте комнаты по инструкциям в карточках ниже, вставьте ссылки и нажмите кнопку генерации ключей. Все данные обрабатываются в вашем браузере. Страница не отправляет их в сеть и не сохраняет между открытиями. Введите параметры, затем скачайте rooms.txt. Смена ключа требует обновить и сервер, и клиент.</p>
+    <div class="profiles" id="profile-fields"></div>
+    <label class="checklabel"><input type="checkbox" id="show-keys">Показать ключи в полях ввода</label>
+    <div class="form-footer"><div><div id="ready-status" role="status" aria-live="polite">Сначала выберите сервисы в шаге 2</div><div class="field-hint">rooms.txt и заполненный текстовый гайд содержат ключи. Сохраните их приватно.</div></div><button id="download-rooms" class="primary" type="button" disabled>Скачать rooms.txt</button></div>
+  </section>
+  <p class="note" id="configure-hint" role="status">Выберите сервисы, затем заполните ссылки и ключи. Здесь появятся дальнейшие шаги настройки.</p>
+  <div class="layout"><div id="guide"></div></div>
+  
+
+  <details class="guide-section existing-guide" id="add-connection">
+    <summary><h2>Добавить подключение на существующий сервер</h2></summary>
+    <p>Используйте этот раздел, если сервер olcRTC уже установлен по этому гайду и хотя бы одно подключение работает. Повторять установку и сборку не нужно.</p>
+    <ol><li>Создайте новую комнату с гостевым доступом в нужном сервисе. Можно добавить другой сервис или вторую комнату того же сервиса.</li><li>Выберите сервис ниже. Для инструкции по созданию комнаты раскройте подсказку.</li><li>Укажите отдельное имя подключения на сервере, вставьте ссылку и сгенерируйте ключ.</li><li>Выполните готовый блок в SSH на том же VPS, затем добавьте новый QR-код или строку в Ghostlane через «+».</li></ol>
+    <p class="note">Каждое новое подключение получает собственный файл и службу. Команда откажется перезаписывать существующий конфиг. Старые службы продолжат работать. После добавления сохраните новую строку или QR-код.</p>
+    <div class="extra-fields">
+      <div><label for="extra-provider">Сервис</label><select id="extra-provider"><option value="dion">DION</option><option value="mtslink">МТС Линк</option><option value="ktalk">Контур Толк</option></select></div>
+      <div><label for="extra-instance">Новое имя на сервере</label><input id="extra-instance" value="dion-extra" autocomplete="off" spellcheck="false"><p class="field-hint">Например dion-extra или dion-2. Латинские строчные буквы, цифры и дефис. Имя должно быть свободным.</p></div>
+      <details class="room-help wide"><summary>Как создать комнату</summary><ol id="extra-room-help"></ol></details>
+      <div class="wide"><label for="extra-room">Ссылка на новую комнату</label><input id="extra-room" type="url" autocomplete="off" spellcheck="false"></div>
+      <div class="wide"><label for="extra-key">Ключ нового подключения</label><div class="extra-keyrow"><input id="extra-key" type="password" autocomplete="off" spellcheck="false" placeholder="64 hex-символа"><button type="button" id="extra-generate">Сгенерировать ключ</button></div></div>
+    </div>
+    <p id="extra-status" class="extra-status" role="status" aria-live="polite">Вставьте ссылку на комнату и создайте ключ.</p>
+    <div class="codeblock"><div class="codehead"><span>VPS / Bash · добавить одну службу</span><button type="button" id="extra-copy-command" disabled>Копировать команды</button></div><pre><code id="extra-command">Здесь появятся команды для нового подключения.</code></pre></div>
+    <div id="extra-client" class="connection-card" hidden><div id="extra-qr" class="qr-panel connection-qr"><canvas id="extra-canvas" role="img" aria-label="QR нового подключения"></canvas><p class="error" id="extra-qr-error"></p></div><div class="connection-info"><div class="eyebrow">НОВОЕ ПОДКЛЮЧЕНИЕ</div><h3 id="extra-client-name"></h3><p>После выполнения команд откройте Ghostlane → «+» → сканирование QR-кода или добавьте строку из буфера обмена. Старые профили удалять не нужно.</p><div class="connection-actions"><button type="button" class="primary" id="extra-copy-uri">Копировать подключение</button><button type="button" id="extra-save-qr">Скачать QR PNG</button></div><details class="connection-uri"><summary>Показать строку подключения</summary><pre><code id="extra-uri"></code></pre></details></div></div>
+
+    <p class="subtle">При сообщении «Конфиг уже существует» выберите другое имя. Если служба не запускается, посмотрите журнал, который указан в блоке команд. Не меняйте ключи работающих подключений.</p>
+  </details>
+
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="manual-copy" class="manual-copy" role="dialog" aria-modal="true" aria-label="Копирование текста" hidden><p>Браузер не разрешил автоматическое копирование. Текст выделен, нажмите Ctrl+C или воспользуйтесь меню копирования.</p><textarea id="manual-copy-text" readonly aria-label="Текст для копирования"></textarea><button type="button" id="close-copy">Закрыть</button></div>
+<script id="guide-data" type="application/json">{"title":"Ghostlane: установка и выбранные подключения","subtitle":"Установка → выбор сервисов → ссылки и ключи → подключение.","sections":[{"id":"configs","title":"4. Записать выбранные конфигурации","blocks":[{"type":"p","text":"Ссылки и ключи из шага 3 уже подставлены в команды. Выполняйте блоки по порядку. Для каждого выбранного сервиса создаётся отдельный YAML."},{"type":"code","label":"VPS / Bash","text":"umask 077\ninstall -d -m 700 /etc/olcrtc"},{"type":"p","text":"Скопируйте каждый показанный блок в SSH-терминал. После сохранения конфигов переходите к запуску служб."},{"type":"code","kind":"config","provider":"mtslink","label":"VPS / Bash: /etc/olcrtc/mtslink.yaml"},{"type":"code","kind":"config","provider":"dion","label":"VPS / Bash: /etc/olcrtc/dion.yaml"},{"type":"code","kind":"config","provider":"ktalk","label":"VPS / Bash: /etc/olcrtc/ktalk.yaml"},{"type":"p","text":"У МТС Линк и DION используется vp8channel с fps: 30 и batch_size: 64. У Контур Толка используется provider: ktalk и transport: datachannel. Подстановка jitsi вместо ktalk не равнозначна: ktalk отдельно получает гостевую сессию пространства.","providerNotes":true},{"type":"code","kind":"permissions","label":"VPS / Bash: права на выбранные конфиги"}]},{"id":"services","title":"5. Запустить выбранные службы","blocks":[{"type":"p","text":"Создадим общий шаблон systemd и запустим экземпляры только для выбранных сервисов. После этого SSH-окно можно закрыть."},{"type":"code","kind":"services","template":"cat > /etc/systemd/system/olcrtc@.service \u003c\u003c'EOF'\n[Unit]\nDescription=olcRTC %i\nWants=network-online.target\nAfter=network-online.target\n\n[Service]\nDynamicUser=yes\nLoadCredential=config:/etc/olcrtc/%i.yaml\nExecStart=/opt/ghostlane/olcrtc %d/config\nRestart=on-failure\nRestartSec=10\nNoNewPrivileges=yes\nPrivateTmp=yes\nProtectSystem=strict\nProtectHome=yes\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\nsystemctl daemon-reload\nsystemd-analyze verify /etc/systemd/system/olcrtc@.service\n","label":"VPS / Bash: автозапуск выбранных сервисов"},{"type":"p","text":"Для каждого выбранного сервиса ожидаем active и enabled. Посмотрите журнал:"},{"type":"code","kind":"logs","label":"VPS / Bash: журналы выбранных сервисов"},{"type":"p","text":"Не должно быть бесконечного цикла ошибок гостевого входа. Для Контур Толка до появления клиента сервер может ожидать второго участника. Сам статус active означает только работающий процесс. Передачу данных проверяем клиентом на следующем шаге."}]},{"id":"connections","title":"Ваши подключения · QR-коды и ссылки","blocks":[{"type":"p","text":"После настройки и запуска служб добавьте подключение в Ghostlane. Нажмите «+» → сканирование QR-кода или скопируйте строку. Каждый QR-код содержит один выбранный профиль."},{"type":"code","kind":"uri","provider":"mtslink","label":"Клиентская строка: МТС Линк"},{"type":"code","kind":"uri","provider":"dion","label":"Клиентская строка: DION"},{"type":"code","kind":"uri","provider":"ktalk","label":"Клиентская строка: Контур Толк"}]},{"id":"windows","title":"6. Подключить Windows","blocks":[{"type":"p","text":"Откройте официальный последний стабильный релиз: https://github.com/ghostlane-project/ghostlane/releases/latest. В Assets выберите Windows amd64. Для обычного компьютера x64 подойдут EXE, MSI или windows-amd64-portable.zip. В ролике использован переносной ZIP: полностью распакуйте архив и запустите Ghostlane.exe из его папки. Все остальные файлы комплекта оставьте рядом."},{"type":"p","text":"Версию проверяйте у реально запущенного приложения. Для Контур Толка берите 1.0.518 или новее с поддержкой ktalk. Если старая копия Ghostlane уже запущена, сначала закройте её. Для проверки файла можно сравнить Get-FileHash с SHA256 в описании того же официального релиза."},{"type":"p","text":"Скачайте rooms.txt в шаге 3. В Ghostlane нажмите «+», выберите импорт файла и укажите rooms.txt. В файле будут только выбранные подключения. QR-коды и строки находятся в открытом блоке «Ваши подключения» выше."},{"type":"p","text":"В строке после @ находится полная ссылка комнаты, после # находится ключ olcRTC, после $ идёт подпись. Это не пароль от МТС, DION, Контура или VPS. Строку не переносите внутри на несколько строк. Угловые скобки в параметрах vp8channel сохраняйте."},{"type":"list","items":["Для первого теста выберите режим «Прокси» и маршрут «Весь трафик через туннель». Не включайте режим только заблокированных сайтов на этапе проверки IP.","Выберите один из импортированных профилей, нажмите «Занять место» и дождитесь подключения. Проверьте IP и загрузку файла в шаге 9.","Нажмите «Покинуть», затем проверьте остальные выбранные профили по одному."]},{"type":"note","text":"Прокси обслуживает программы, использующие системный прокси или явно настроенный SOCKS. Некоторые приложения его игнорируют. VPN/TUN охватывает трафик через виртуальный интерфейс и на Windows может требовать права администратора. Успех в режиме прокси не подтверждает автоматически работу всех приложений в TUN."}]},{"id":"android","title":"7. Подключить Android","blocks":[{"type":"p","text":"Установите Ghostlane из Google Play: https://play.google.com/store/apps/details?id=org.proofkit.app. Альтернатива: универсальный APK Ghostlane-ВЕРСИЯ-android-release.apk из официального Releases. Для ручной установки берите APK, не android-play.aab. На старых 32-битных ARM-устройствах есть отдельный armeabi-v7a APK."},{"type":"list","items":["Передайте себе rooms.txt приватным способом, например по USB, или скопируйте одну клиентскую строку.","В Ghostlane нажмите «+» и импортируйте файл либо вставьте строку из буфера обмена. Импортируйте каждый профиль отдельно, если используете одиночные строки.","Если после выбора файла ничего не произошло, используйте вставку полной строки: именно с таким молчаливым сбоем импорта мы столкнулись при подготовке ролика. Серверный YAML приложению не нужен.","Если у вас уже есть QR отдельного профиля, выберите сканирование QR. Один QR должен содержать одну полную строку olcrtc://.","Выберите профиль, включите подключение и разрешите Android создать VPN-соединение.","Для теста направьте весь трафик через туннель. Проверьте IP и реальную загрузку файла, затем повторите для остальных профилей."]},{"type":"p","text":"Если соединение обрывается при выключенном экране, разрешите приложению фоновую работу в настройках батареи и повторите тест. Сначала проверьте через домашний интернет. Для проверки белых списков отдельно отключите Wi-Fi, убедитесь в наличии ограничений на мобильных данных и повторите проверку на том же телефоне через ту же SIM-карту. Без действующих ограничений такой тест не подтверждает обход белых списков."}]},{"id":"ios","title":"8. Подключить iPhone","blocks":[{"type":"p","text":"Ghostlane доступен для iPhone в App Store: https://apps.apple.com/app/id6795355210. На странице магазина указана iOS 15.0 или новее. Свежие сборки выходят также через TestFlight: https://testflight.apple.com/join/sU7aTHQv."},{"type":"note","text":"На 5 декабря 2026 года публичная страница App Store показывает 1.0.511, а стабильный GitHub-релиз - 1.0.518. Поддержка Контур Толка добавлена в 1.0.518, поэтому для него нужна свежая сборка через TestFlight либо более новый App Store-релиз с ktalk. Сам факт наличия приложения в магазине не гарантирует поддержку этой комнаты в старой версии."},{"type":"p","text":"На iPhone импортируйте свою клиентскую строку или QR в Ghostlane и разрешите добавление VPN-конфигурации. Затем проверьте IP и передачу данных. На iPhone этот сценарий в нашем ролике отдельно не проверялся."},{"type":"p","text":"Клиенты также есть для macOS и Linux, файлы опубликованы в том же GitHub Releases. Для этих ОС в данном гайде нет отдельного проверенного прохода настройки."}]},{"id":"test","title":"9. Проверить передачу данных","blocks":[{"type":"note","text":"При обычном использовании Ghostlane в режиме VPN/TUN вручную задавать SOCKS-порт не нужно. Подключитесь, откройте https://api4.ipify.org в браузере и сравните адрес с выходным IP VPS. Затем проверьте загрузку файла. Дополнительная проверка через SOCKS ниже предназначена для режима «Прокси» в Windows."},{"type":"p","text":"Другие VPN и прокси на время теста отключите. Сначала определите ожидаемый выходной адрес VPS. Эта команда выполняется на сервере:"},{"type":"code","label":"VPS / Bash","text":"curl -4 https://api.ipify.org\nprintf '\\n'"},{"type":"p","text":"Для проверки через SOCKS выберите режим «Прокси» в Windows. В первом шаге рядом с IP VPS укажите локальный SOCKS-порт из настроек Ghostlane, если он отличается от 10808. Команды ниже явно отправляют запросы в SOCKS."},{"type":"code","kind":"test-ip","label":"Windows / PowerShell"},{"type":"p","text":"Ответ должен совпасть с выходным IP VPS. Затем скачайте 5 МиБ через то же подключение:"},{"type":"code","kind":"test-file","label":"Windows / PowerShell"},{"type":"p","text":"Ожидаем HTTP 200 и bytes 5242880. После загрузки снова проверьте IP. Повторите обе команды для каждого выбранного подключения. Если тестовый сервер недоступен, используйте другой известный HTTPS-файл и сравните полный размер."},{"type":"p","text":"Чтобы проверить приложение, откройте его и выполните обычное действие: запустите воспроизведение видео, в Telegram отправьте и получите сообщение и файл. Загрузка страницы или правильный IP сами по себе не подтверждают работу видео, звонков или мессенджера. Для программы, игнорирующей системный прокси, настройте SOCKS отдельно либо проверьте её в VPN/TUN."},{"type":"p","text":"Оставьте подключение на 15-30 минут и повторите запрос после простоя. Для DION полезен отдельный длинный тест с учётом периодического перезаподключения. На новых комнатах МТС и DION мы дополнительно проверили скачивание 5 МиБ, отправку 1 МиБ и ответ DNS через SOCKS5 UDP. На вашем устройстве и у вашего оператора результат нужно проверять отдельно."}]},{"id":"manage","title":"10. Управлять подключениями","blocks":[{"type":"h3","text":"Посмотреть состояние или перезапустить одну службу"},{"type":"code","kind":"management","label":"VPS / Bash: состояние и перезапуск выбранных служб"},{"type":"p","text":"После изменения YAML перезапустите соответствующую службу. daemon-reload нужен при изменении файла .service, а не при каждой правке YAML."},{"type":"h3","text":"Комната доступна, а туннель не передаёт данные"},{"type":"list","items":["Проверьте гостевой вход без пароля, регистрации и зала ожидания. Открытая главная страница сервиса не подтверждает доступ к комнате и медиа.","Сверьте provider, transport, room.id и crypto.key на сервере и в клиенте. Для МТС и DION нужен vp8channel, для Контур Толка нужен ktalk + datachannel.","Проверьте реально запущенную версию клиента. Старый клиент может отвечать unsupported provider для ktalk.","Если явный SOCKS-запрос работает, а отдельная программа не работает, проверьте её прокси, выбранный режим и маршруты. Не переустанавливайте сервер только из-за этого."]},{"type":"h3","text":"Что делать, если ссылка комнаты перестала работать"},{"type":"p","text":"Если сервис завершил только текущую сессию, движок пытается войти заново. Если удалена сама комната или запрещены гости, создайте новую, замените room.id в соответствующем /etc/olcrtc/ИМЯ.yaml и URL в клиентской строке, перезапустите только эту службу и импортируйте новый профиль. Пока жива прежняя комната с гостевым доступом, каждый раз заходить на VPS перед подключением не нужно."},{"type":"h3","text":"Если ссылки или ключи попали в публичный доступ"},{"type":"p","text":"Ограничьте или удалите старые комнаты, создайте новые. Замените и ссылки, и ключи в серверных конфигурациях, перезапустите службы и обновите профили всех своих клиентов. QR и rooms.txt содержат ключи подключения, их нельзя публиковать как пример для зрителей."}]}],"links":[{"label":"МТС Линк","url":"https://my.mts-link.ru/"},{"label":"DION","url":"https://dion.vc/"},{"label":"Контур Толк","url":"https://kontur.ru/talk"},{"label":"Проект Ghostlane","url":"https://github.com/ghostlane-project/ghostlane"},{"label":"Клиенты Windows, Android APK, macOS и Linux","url":"https://github.com/ghostlane-project/ghostlane/releases/latest"},{"label":"App Store","url":"https://apps.apple.com/app/id6795355210"},{"label":"Google Play","url":"https://play.google.com/store/apps/details?id=org.proofkit.app"},{"label":"TestFlight","url":"https://testflight.apple.com/join/sU7aTHQv"},{"label":"Сервер olcRTC","url":"https://github.com/ghostlane-project/olcrtc"},{"label":"Официальная ручная установка","url":"https://github.com/ghostlane-project/olcrtc/blob/v0.17.0/docs/manual.ru.md"},{"label":"Провайдеры и особенности комнат","url":"https://github.com/ghostlane-project/olcrtc/blob/v0.17.0/docs/providers.ru.md"},{"label":"Матрица совместимости и настройки","url":"https://github.com/ghostlane-project/olcrtc/blob/v0.17.0/docs/settings.ru.md"},{"label":"Формат клиентских строк","url":"https://github.com/ghostlane-project/olcrtc/blob/v0.17.0/docs/uri.ru.md"},{"label":"Справка МТС Линк Встречи","url":"https://help.mts-link.ru/article/23254"},{"label":"Создание пространства Контур Толк","url":"https://support.kontur.ru/talk/41094-sozdanie_prostranstva"}],"roomSteps":{"mtslink":["Откройте https://my.mts-link.ru/ и войдите в аккаунт или зарегистрируйтесь.","В разделе встреч создайте постоянную встречу, чтобы повторно использовать одну ссылку. Названия пунктов могут различаться: «Запланировать», «Постоянная встреча» или создание комнаты.","В настройках доступа выберите «Свободный вход», отключите зал ожидания. Пароль и обязательная регистрация гостя не нужны.","Сохраните встречу и скопируйте общую ссылку вида https://my.mts-link.ru/j/123456789/12345678901. Не используйте персональную ссылку отдельного приглашённого.","Вставьте полную ссылку в поле МТС Линк ниже."],"dion":["Откройте https://dion.vc/ и войдите в аккаунт или пройдите доступную регистрацию с подтверждением почты.","Откройте «Мои комнаты» и создайте новую комнату. Можно включить «Обезличенная ссылка», чтобы сервис выдал случайный адрес.","Разрешите вход гостям. Отключите пароль, зал ожидания и требование присутствия организатора, если эти настройки доступны.","Скопируйте полную ссылку вида https://dion.vc/event/abc-def-ghi и вставьте её в поле DION."],"ktalk":["Откройте https://kontur.ru/talk, войдите или зарегистрируйтесь и создайте собственное пространство. Сохраните его адрес вида https://yourspace.ktalk.ru.","В пространстве нажмите «Созвониться сейчас» и создайте обычную встречу. Пункт «Вебинар или трансляцию» для этой настройки не нужен.","Разрешите незарегистрированным внешним гостям вход без пароля и ручного одобрения. Ссылка должна вести в конкретную комнату вашего пространства.","Скопируйте адрес вида https://yourspace.ktalk.ru/abcdefghijkl и вставьте его в поле Контур Толк. Пространство и путь комнаты используйте в нижнем регистре."]},"installation":{"id":"installation","title":"1. Установить сервер olcRTC","blocks":[{"type":"h3","text":"1.1. Подготовить чистый VPS"},{"type":"p","text":"Укажите IP VPS в поле ниже и подключитесь к нему из PowerShell. Затем выполняйте серверные команды от root."},{"type":"code","kind":"ssh","label":"Windows / PowerShell"},{"type":"p","text":"При первом подключении SSH попросит подтвердить отпечаток ключа. Сверьте его с консолью или данными VPS. Пароль при вводе в SSH не отображается. Следующие серверные команды выполняйте в Linux от root."},{"type":"code","label":"VPS / Bash","text":"(\n  set -eu\n  cat /etc/os-release\n  uname -m\n  free -h\n  df -h /\n\n  free_kb=$(df -Pk / | awk 'NR == 2 {print $4}')\n  if [ \"$free_kb\" -lt 4194304 ]; then\n    printf 'Недостаточно места: для установки и сборки оставьте хотя бы 4 ГиБ свободными. Сначала освободите или увеличьте диск.\\n' >&2\n    exit 1\n  fi\n\n  apt-get update\n  apt-get install -y ca-certificates curl git golang-go openssl nano\n  go version\n)"},{"type":"h3","text":"1.2. Включить BBR"},{"type":"p","text":"BBR - стандартный алгоритм управления перегрузкой TCP. Это дополнительная настройка VPS, а не требование Ghostlane. Она не гарантирует ускорения WebRTC и сама по себе не обходит ограничения оператора."},{"type":"code","label":"VPS / Bash","text":"modprobe tcp_bbr\nmodprobe sch_fq\nsysctl net.ipv4.tcp_available_congestion_control"},{"type":"p","text":"Если обе команды modprobe выполнились и в списке есть bbr, сохраните настройки:"},{"type":"code","label":"VPS / Bash","text":"cat > /etc/modules-load.d/90-ghostlane-network.conf \u003c\u003c'EOF'\ntcp_bbr\nsch_fq\nEOF\n\ncat > /etc/sysctl.d/90-ghostlane-network.conf \u003c\u003c'EOF'\nnet.core.default_qdisc = fq\nnet.ipv4.tcp_congestion_control = bbr\nEOF\n\nsysctl -p /etc/sysctl.d/90-ghostlane-network.conf\nsysctl net.ipv4.tcp_congestion_control net.core.default_qdisc"},{"type":"p","text":"Ожидаемые значения: bbr и fq. Если ядро не поддерживает эти модули, пропустите этот шаг. Стороннее ядро для запуска olcRTC не нужно. Параметр default_qdisc применяется к создаваемым очередям и не заменяет очередь уже работающего интерфейса."},{"type":"p","text":"Публичные SOCKS-порты, IP forwarding, NAT и собственный TURN-сервер здесь не настраиваем. VPS нужен исходящий доступ к интернету, HTTPS, WebSocket и WebRTC, в том числе UDP. Если у хостинга есть сетевой фильтр, сохраните входящий SSH-доступ. Порты статистики 9470-9472 наружу не открывайте."},{"type":"h3","text":"1.3. Собрать сервер по официальному мануалу"},{"type":"p","text":"Перейдём к сборке olcRTC. Если установка пакетов выше завершилась ошибкой или Go не найден, сначала устраните ошибку и повторите проверку go version. Не переходите к следующим командам, пока зависимости не установлены."},{"type":"p","text":"Теперь получим тег последнего стабильного релиза. Команда не закрепляет конкретный номер и не берёт произвольный свежий коммит из ветки разработки:"},{"type":"code","label":"VPS / Bash","text":"install -d -m 755 /opt/ghostlane\nOLCRTC_RELEASE=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ghostlane-project/olcrtc/releases/latest)\nOLCRTC_TAG=${OLCRTC_RELEASE##*/}\nprintf 'Релиз сервера: %s\\n' \"$OLCRTC_TAG\""},{"type":"p","text":"В выводе должен быть тег релиза, например v0.17.0 на дату ролика. Если вместо него пустая строка, latest или ошибка загрузки, дальше не продолжайте: сначала проверьте доступ к GitHub. На чистом VPS каталога /opt/ghostlane/src ещё нет."},{"type":"code","label":"VPS / Bash","text":"git clone --branch \"$OLCRTC_TAG\" --depth 1 https://github.com/ghostlane-project/olcrtc.git /opt/ghostlane/src\ncd /opt/ghostlane/src\ngit describe --tags --exact-match\ngrep '^go ' go.mod\ngo version\ngo install github.com/magefile/mage@latest\n\"$(go env GOPATH)/bin/mage\" --version\nGOMAXPROCS=2 GOFLAGS='-p=2' \"$(go env GOPATH)/bin/mage\" build\ninstall -m 755 build/olcrtc-linux-amd64 /opt/ghostlane/olcrtc\n/opt/ghostlane/olcrtc --version"},{"type":"p","text":"Версия Go должна соответствовать требованию go.mod. Mage - система сборки, указанная в официальном мануале. Ограничение параллельной сборки уменьшает нагрузку на небольшой VPS. Сборка занимает несколько минут. Бинарник, собранный из git, может показывать (devel), поэтому тег отдельно проверяем через git describe. При ошибке сборки не переходите к конфигам."}]}}</script>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+</script>
+<script>
+'use strict';
+const GUIDE = JSON.parse(document.getElementById('guide-data').textContent);
+const PROVIDERS = [
+  {id:'mtslink',name:'МТС Линк',tag:'MTS',transport:'vp8channel',port:9470,example:'https://my.mts-link.ru/j/123456789/12345678901'},
+  {id:'dion',name:'DION',tag:'DION',transport:'vp8channel',port:9471,example:'https://dion.vc/event/abc-def-ghi'},
+  {id:'ktalk',name:'Контур Толк',tag:'KTALK',transport:'datachannel',port:9472,example:'https://yourspace.ktalk.ru/abcdefghijkl'}
+];
+const selected = new Set();
+const controls = new Map();
+let renderedSignature="";
+const openedDevices=new Set();
+function selectedProviders(){return PROVIDERS.filter(p=>selected.has(p.id));}
+function selectedReady(state){return selected.size>0&&selectedProviders().every(p=>state.profiles[p.id].roomOk&&state.profiles[p.id].keyOk);}
+const codeBlocks = [];
+let toastTimer;
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function toast(text){const n=document.getElementById('toast');n.textContent=text;n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{n.hidden=true;},3500);}
+function randomKey(){if(!globalThis.crypto?.getRandomValues)throw new Error('В этом браузере нет криптографического генератора. Используйте openssl rand -hex 32 на VPS.');return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');}
+function validRoom(provider,value){
+  if(!value)return false;
+  if(/[\s<>#'"`$\\@]/.test(value))return false;
+  try{const u=new URL(value);if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash)return false;
+    if(provider==='mtslink')return u.hostname==='my.mts-link.ru'&&/^\/j\/\d+\/\d+\/?$/.test(u.pathname);
+    if(provider==='dion')return u.hostname==='dion.vc'&&/^\/event\/[a-zA-Z0-9_-]+\/?$/.test(u.pathname);
+    return /^[a-z0-9][a-z0-9-]*\.ktalk\.ru$/.test(u.hostname)&&/^\/[a-z0-9_-]+\/?$/.test(u.pathname);
+  }catch{return false;}
+}
+function getState(){
+  const result={};for(const p of PROVIDERS){const c=controls.get(p.id);const room=c.room.value.trim();const key=c.key.value.trim();result[p.id]={room,key:key.toLowerCase(),roomOk:validRoom(p.id,room),keyOk:/^[0-9a-fA-F]{64}$/.test(key)};}
+  const ip=document.getElementById('server-ip').value.trim();const ipOk=/^(?:\d{1,3}\.){3}\d{1,3}$/.test(ip)&&ip.split('.').every(v=>Number(v)<=255&&!/^0\d/.test(v));
+  const portRaw=portInput.value;const port=Number(portRaw);const portOk=/^\d+$/.test(portRaw)&&Number.isInteger(port)&&port>=1&&port<=65535;
+  return {profiles:result,ip:ipOk?ip:'SERVER_IP',ipOk,port:portOk?port:'SOCKS_PORT',portOk};
+}
+function fields(p,state){const v=state.profiles[p.id];return {room:v.roomOk?v.room:p.tag+'_ROOM_URL',key:v.keyOk?v.key:p.tag+'_KEY'};}
+function yamlFor(p,state){const f=fields(p,state);return 'mode: srv\nauth:\n  provider: '+p.id+'\nroom:\n  id: '+JSON.stringify(f.room)+'\ncrypto:\n  key: '+JSON.stringify(f.key)+'\nnet:\n  transport: '+p.transport+'\n  dns: "1.1.1.1:53"\n'+(p.transport==='vp8channel'?'vp8:\n  fps: 30\n  batch_size: 64\n':'')+'udp:\n  enabled: true\nstats:\n  listen: "127.0.0.1:'+p.port+'"\ndebug: false';}
+function uriFor(p,state){const f=fields(p,state);return 'olcrtc://'+p.id+'?'+p.transport+(p.transport==='vp8channel'?'<vp8-fps=30&vp8-batch=64>':'')+'@'+f.room+'#'+f.key+'$'+p.name;}
+function contentFor(block,state){
+  if(block.kind==='extra-uri')return extraState().uri;
+  if(block.kind==='ssh')return 'ssh root@'+state.ip;
+  if(block.kind==='config'){const p=PROVIDERS.find(x=>x.id===block.provider);return "cat > /etc/olcrtc/"+p.id+".yaml <<'EOF'\n"+yamlFor(p,state)+'\nEOF';}
+  if(block.kind==='uris')return selectedProviders().map(p=>uriFor(p,state)).join('\n');
+  if(block.kind==='uri')return uriFor(PROVIDERS.find(p=>p.id===block.provider),state);
+  if(block.kind==='test-ip')return 'curl.exe --socks5-hostname 127.0.0.1:'+state.port+' --fail --connect-timeout 20 --max-time 60 https://api4.ipify.org';
+  if(block.kind==='test-file')return 'curl.exe --socks5-hostname 127.0.0.1:'+state.port+' --fail --max-time 120 -o NUL -w "HTTP %{http_code}, bytes %{size_download}, seconds %{time_total}\\n" "https://speed.cloudflare.com/__down?bytes=5242880"';
+  const chosen=selectedProviders(), units=chosen.map(p=>'olcrtc@'+p.id).join(' ');
+  if(block.kind==='permissions')return 'chmod 600 '+chosen.map(p=>'/etc/olcrtc/'+p.id+'.yaml').join(' ');
+  if(block.kind==='services')return block.template+'systemctl enable --now '+units+'\nsystemctl is-active '+units+'\nsystemctl is-enabled '+units;
+  if(block.kind==='logs')return chosen.map(p=>'journalctl -u olcrtc@'+p.id+' -n 40 --no-pager').join('\n');
+  if(block.kind==='management')return chosen.map(p=>'systemctl status olcrtc@'+p.id+' --no-pager\njournalctl -u olcrtc@'+p.id+' -n 60 --no-pager\nsystemctl restart olcrtc@'+p.id).join('\n\n');
+  return block.text;
+}
+function ready(block,state){if(block.kind==='ssh')return state.ipOk;if(block.kind==='config'||block.kind==='uri'){const v=state.profiles[block.provider];return v.roomOk&&v.keyOk;}if(['uris','permissions','services','logs','management'].includes(block.kind))return selectedReady(state);if(block.kind?.startsWith('test-'))return state.portOk;return true;}
+async function copyText(text){
+  try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);toast('Скопировано');}
+  catch{const box=document.getElementById('manual-copy');const field=document.getElementById('manual-copy-text');box.hidden=false;field.value=text;field.focus();field.select();}
+}
+function download(name,text){const blob=new Blob([(name==='rooms.txt'?'':'\ufeff')+text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function makeFields(){
+ for(const p of PROVIDERS){
+  const card=node('div',undefined,'profile');card.hidden=true;card.append(node('h3',p.name),node('div',p.id+' + '+p.transport,'transport'));
+  const help=node('details',undefined,'room-help');help.append(node('summary','Как создать комнату '+p.name));const steps=node('ol');for(const text of GUIDE.roomSteps[p.id]){const li=node('li');linkifyParagraph(li,text);steps.append(li);}help.append(steps);card.append(help);
+  const roomBox=node('div',undefined,'field'),roomLabel=node('label','1. Ссылка на комнату'),room=node('input');room.id=p.id+'-room';room.type='url';room.placeholder=p.example;room.autocomplete='off';room.spellcheck=false;roomLabel.htmlFor=room.id;
+  const roomError=node('div','','error');roomError.id=p.id+'-room-error';room.setAttribute('aria-describedby',roomError.id);roomBox.append(roomLabel,room,roomError);
+  const keyBox=node('div',undefined,'field'),keyLabel=node('label','2. Ключ подключения'),key=node('input'),keyRow=node('div',undefined,'keyrow'),gen=node('button','Новый ключ');key.id=p.id+'-key';key.type='password';key.placeholder='64 hex-символа';key.autocomplete='off';key.spellcheck=false;keyLabel.htmlFor=key.id;gen.type='button';gen.setAttribute('aria-label','Сгенерировать новый ключ: '+p.name);
+  const keyError=node('div','','error');keyError.id=p.id+'-key-error';key.setAttribute('aria-describedby',keyError.id);keyRow.append(key,gen);keyBox.append(keyLabel,keyRow,keyError);card.append(roomBox,keyBox);document.getElementById('profile-fields').append(card);
+  controls.set(p.id,{card,room,key,roomError,keyError});room.addEventListener('input',refresh);key.addEventListener('input',refresh);gen.addEventListener('click',()=>{try{key.value=randomKey();refresh();toast('Создан новый ключ для '+p.name);}catch(e){toast(e.message);}});
+ }
+}
+function linkifyParagraph(el,text){const re=/https:\/\/[^\s]+/g;let cursor=0;for(const m of text.matchAll(re)){let raw=m[0];while(/[.,;)]$/.test(raw))raw=raw.slice(0,-1);el.append(document.createTextNode(text.slice(cursor,m.index)));const a=node('a',raw);a.href=raw;a.target='_blank';a.rel='noreferrer noopener';el.append(a);cursor=m.index+raw.length;}el.append(document.createTextNode(text.slice(cursor)));}
+function currentSections(){
+ return GUIDE.sections.map(s=>({...s,blocks:s.blocks.filter(b=>!b.provider||selected.has(b.provider)).map(b=>{
+  if(b.providerNotes)return {...b,text:selectedProviders().map(p=>p.name+': '+p.id+' + '+p.transport+(p.transport==='vp8channel'?', fps: 30, batch_size: 64':'')).join('. ')+'.'};
+  return b;
+ })}));
+}
+
+function renderQR(entry,state){
+ const text=contentFor(entry.block,state);
+ if(entry.qr.hidden||entry.qr.dataset.value===text)return;
+ try{
+  const qr=qrcode(0,'M');qr.addData(text,'Byte');qr.make();
+  const count=qr.getModuleCount(),scale=6,quiet=4,size=(count+quiet*2)*scale;
+  entry.canvas.width=size;entry.canvas.height=size;
+  const ctx=entry.canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#000';
+  for(let row=0;row<count;row++)for(let col=0;col<count;col++)if(qr.isDark(row,col))ctx.fillRect((col+quiet)*scale,(row+quiet)*scale,scale,scale);
+  entry.qr.dataset.value=text;entry.qrError.textContent='';entry.saveQR.disabled=false;
+ }catch(e){entry.qrError.textContent='Не удалось создать QR-код. Используйте копирование строки или rooms.txt.';entry.saveQR.disabled=true;}
+}
+
+function renderGuide(){
+ for(const d of document.querySelectorAll('.device-section')){if(d.open)openedDevices.add(d.id);else openedDevices.delete(d.id);}
+ codeBlocks.length=0;
+ const root=document.getElementById('guide'),nav=node('nav');
+ root.replaceChildren();nav.replaceChildren(node('strong','По шагам'));
+ const active=selectedReady(getState());
+ document.getElementById('installation-guide').replaceChildren();
+ for(const s of [GUIDE.installation,...(active?currentSections():[])]){const device=['windows','android','ios'].includes(s.id);const section=node(device?'details':'section',undefined,'guide-section'+(device?' device-section':''));section.id=s.id;if(device){section.open=openedDevices.has(s.id);const summary=node('summary');summary.append(node('h2',s.title));section.append(summary);}else section.append(node('h2',s.title));const navLink=node('a',s.title);navLink.href='#'+s.id;nav.append(navLink);
+  for(const b of s.blocks){if(b.type==='code'){const wrap=node('div',undefined,'codeblock'),head=node('div',undefined,'codehead'),copy=node('button','Копировать'),code=node('code'),pre=node('pre');copy.type='button';copy.setAttribute('aria-label','Копировать: '+b.label);head.append(node('span',b.label),copy);pre.append(code);wrap.append(head,pre);section.append(wrap);copy.addEventListener('click',()=>{const state=getState();if(ready(b,state))copyText(contentFor(b,state));});const entry={block:b,code,copy};
+ if(b.kind==='uri'){
+  wrap.classList.add('connection-card');
+  const provider=PROVIDERS.find(p=>p.id===b.provider),panel=node('div',undefined,'qr-panel connection-qr'),canvas=node('canvas'),save=node('button','Скачать QR PNG'),error=node('p','','error'),info=node('div',undefined,'connection-info'),actions=node('div',undefined,'connection-actions'),uri=node('details',undefined,'connection-uri');
+  panel.id='qr-'+b.provider;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','QR подключения '+provider.name);save.type='button';save.dataset.action='save-qr';copy.textContent='Копировать подключение';copy.classList.add('primary');
+  panel.append(canvas,error);
+  info.append(node('div','ДОБАВЛЕНИЕ В GHOSTLANE','eyebrow'),node('h3',provider.name),node('p','Откройте Ghostlane → «+» → сканирование QR-кода. Можно также скопировать подключение и добавить его из буфера обмена.'));
+  actions.append(copy,save);info.append(actions);
+  uri.append(node('summary','Показать строку подключения'),pre);info.append(uri);
+  wrap.replaceChildren(panel,info);
+  Object.assign(entry,{qr:panel,canvas,saveQR:save,qrError:error});
+  save.addEventListener('click',()=>{if(!ready(b,getState()))return;renderQR(entry,getState());if(save.disabled)return;const a=node('a');a.href=canvas.toDataURL('image/png');a.download='olcrtc-'+b.provider+'.png';document.body.append(a);a.click();a.remove();});
+ }
+
+ codeBlocks.push(entry);}
+   else if(b.type==='list'){const list=node('ol');for(const item of b.items){const li=node('li');linkifyParagraph(li,item);list.append(li);}section.append(list);}
+   else {const el=node(b.type==='h3'?'h3':'p',undefined,b.type==='note'?'note':undefined);linkifyParagraph(el,b.text);section.append(el);}}
+  if(s.id==='installation'){document.getElementById('installation-guide').append(section);section.querySelector('h2').after(networkSettings);}else root.append(section);
+ }
+ for(const [id,title] of [['selection','2. Выбор сервисов'],['parameters','3. Комнаты и ключи']]){if(id==='parameters'&&!selected.size)continue;const a=node('a',title);a.href='#'+id;nav.insertBefore(a,nav.children[id==='selection'?2:3]||null);}
+
+}
+function refresh(){
+ const state=getState();let validCount=0;
+ for(const p of PROVIDERS){const c=controls.get(p.id),v=state.profiles[p.id];c.roomError.textContent=v.room&&!v.roomOk?'Нужна обычная HTTPS-ссылка комнаты, как в примере. Без параметров приглашения.':'';c.keyError.textContent=v.key&&!v.keyOk?'Ключ должен состоять ровно из 64 hex-символов.':'';c.room.setAttribute('aria-invalid',String(Boolean(v.room&&!v.roomOk)));c.key.setAttribute('aria-invalid',String(Boolean(v.key&&!v.keyOk)));c.card.hidden=!selected.has(p.id);if(selected.has(p.id)&&v.roomOk&&v.keyOk)validCount++;}
+ const ip=document.getElementById('server-ip'),ipError=document.getElementById('ip-error');ipError.textContent=ip.value.trim()&&!state.ipOk?'Укажите IPv4-адрес VPS, без логина и SSH-команды.':'';ip.setAttribute('aria-invalid',String(Boolean(ip.value.trim()&&!state.ipOk)));
+ portError.textContent=state.portOk?'':'Порт: целое число от 1 до 65535.';portInput.setAttribute('aria-invalid',String(!state.portOk));
+ document.getElementById('profile-fields').dataset.count=selected.size;
+ document.getElementById('parameters').hidden=selected.size===0;
+ document.getElementById('selection-status').textContent=selected.size?'Выбрано: '+selectedProviders().map(p=>p.name).join(', ')+'. Переходите к шагу 3.':'Пока ничего не выбрано.';
+ document.getElementById('ready-status').textContent='Готово профилей: '+validCount+' из '+selected.size+(selectedReady(state)?'. Ниже — ваши команды настройки.':'. Заполните все выбранные комнаты и ключи.');
+ document.getElementById('download-rooms').disabled=!selectedReady(state);
+ document.getElementById('configure-hint').hidden=selectedReady(state);
+ for(const a of document.querySelectorAll('[data-guide-step]')){const id=a.dataset.guideStep;const enabled=id==='installation'||id==='selection'||(id==='parameters'?selected.size>0:selectedReady(state));a.setAttribute('aria-disabled',String(!enabled));}
+ const signature=[...selected].join(',')+':'+selectedReady(state);
+ if(signature!==renderedSignature){renderedSignature=signature;renderGuide();}
+ for(const v of codeBlocks){v.code.textContent=contentFor(v.block,state);v.copy.disabled=!ready(v.block,state);if(v.qr){renderQR(v,state);}}
+}
+const networkSettings=node('div',undefined,'installation-params');networkSettings.id='network-settings';networkSettings.innerHTML="<div class=\"network-fields\"><div><label for=\"server-ip\">IP \u0432\u0430\u0448\u0435\u0433\u043e VPS</label><input id=\"server-ip\" type=\"text\" placeholder=\"203.0.113.10\" autocomplete=\"off\" spellcheck=\"false\" aria-describedby=\"ip-error\"><div id=\"ip-error\" class=\"error\"></div></div><div><label for=\"socks-port\">SOCKS-\u043f\u043e\u0440\u0442 \u0432 Windows</label><input id=\"socks-port\" type=\"number\" min=\"1\" max=\"65535\" step=\"1\" value=\"10808\" aria-describedby=\"port-error\"><div id=\"port-error\" class=\"error\"></div></div></div>";document.getElementById('installation-guide').before(networkSettings);
+const portInput=document.getElementById('socks-port'),portError=document.getElementById('port-error');
+const portField=portInput.parentElement;portField.append(node('p','Локальный порт Ghostlane на компьютере для проверки через прокси. На VPS открывать его не нужно.','field-hint')); 
+for(const p of PROVIDERS){const label=node('label',undefined,'service-option'),check=node('input'),text=node('span');check.type='checkbox';check.id='choose-'+p.id;check.value=p.id;text.append(node('strong',p.name),node('small',p.id+' + '+p.transport));label.append(check,text);document.getElementById('service-options').append(label);check.addEventListener('change',()=>{if(check.checked)selected.add(p.id);else selected.delete(p.id);refresh();});}
+makeFields();refresh();
+document.getElementById('server-ip').addEventListener('input',refresh);portInput.addEventListener('input',refresh);
+document.getElementById('show-keys').addEventListener('change',e=>{for(const c of controls.values())c.key.type=e.target.checked?'text':'password';});
+document.getElementById('generate-missing').addEventListener('click',()=>{let count=0;try{for(const p of selectedProviders()){const c=controls.get(p.id);if(!c.key.value.trim()){c.key.value=randomKey();count++;}}refresh();toast(count?'Создано ключей: '+count:'Все ключи уже заполнены. Они оставлены без изменений.');}catch(e){toast(e.message);}});
+document.getElementById('download-rooms').addEventListener('click',()=>{const s=getState();if(selectedReady(s))download('rooms.txt',selectedProviders().map(p=>uriFor(p,s)).join('\n')+'\n');});
+document.getElementById('close-copy').addEventListener('click',()=>{document.getElementById('manual-copy').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('manual-copy').hidden=true;});
+
+const EXTRA_PROVIDERS=PROVIDERS;
+function extraState(){
+ const p=EXTRA_PROVIDERS.find(x=>x.id===document.getElementById('extra-provider').value),instance=document.getElementById('extra-instance').value.trim(),room=document.getElementById('extra-room').value.trim(),key=document.getElementById('extra-key').value.trim().toLowerCase();
+ const nameOk=/^[a-z][a-z0-9-]{0,39}$/.test(instance),roomOk=validRoom(p.id,room),keyOk=/^[0-9a-f]{64}$/.test(key),state={profiles:{[p.id]:{room,key,roomOk,keyOk}}},valid=nameOk&&roomOk&&keyOk;
+ const yaml=valid?yamlFor(p,state).replace(/stats:\n  listen: [^\n]+\n/,''):'';
+ const uri=valid?uriFor(p,state).split('$')[0]+'$'+p.name+' · '+instance:'';
+ const target='/etc/olcrtc/'+instance+'.yaml',unit='olcrtc@'+instance;
+ const command=valid?[
+  '(', '  set -eu', '  test -x /opt/ghostlane/olcrtc || { echo "Сначала установите сервер olcRTC по основному гайду." >&2; exit 1; }',
+  '  test -f /etc/systemd/system/olcrtc@.service || { echo "Не найден шаблон службы из основного гайда." >&2; exit 1; }',
+  '  if [ -e '+target+' ] || [ -L '+target+' ]; then', '    echo "Конфиг уже существует. Выберите другое имя подключения." >&2', '    exit 1', '  fi',
+  '  umask 077', '  install -d -m 700 /etc/olcrtc',
+  "  ( set -C; cat > "+target+" <<'OLCRTC_CONFIG'",yaml,'OLCRTC_CONFIG','  )',
+  '  chmod 600 '+target, '  systemctl daemon-reload', '  systemctl enable --now '+unit, '  systemctl is-active '+unit, '  journalctl -u '+unit+' -n 30 --no-pager', ')'
+ ].join('\n'):'';
+ return {p,instance,room,key,nameOk,roomOk,keyOk,valid,uri,command};
+}
+const extraEntry={block:{kind:'extra-uri'},qr:document.getElementById('extra-qr'),canvas:document.getElementById('extra-canvas'),saveQR:document.getElementById('extra-save-qr'),qrError:document.getElementById('extra-qr-error')};
+function refreshExtra(){
+ const s=extraState();document.getElementById('extra-copy-command').disabled=!s.valid;document.getElementById('extra-client').hidden=!s.valid;
+ document.getElementById('extra-command').textContent=s.valid?s.command:'Заполните ссылку, ключ и корректное имя подключения.';
+ document.getElementById('extra-uri').textContent=s.uri;document.getElementById('extra-client-name').textContent=s.p.name+' · '+s.instance;
+ document.getElementById('extra-status').textContent=!s.nameOk?'Имя: до 40 строчных латинских букв, цифр и дефисов, первая буква латинская.':s.room&&!s.roomOk?'Нужна HTTPS-ссылка комнаты выбранного сервиса.':s.key&&!s.keyOk?'Ключ должен состоять из 64 hex-символов.':s.valid?'Команды и QR-код готовы. Сначала выполните команды на существующем VPS.':'Вставьте ссылку на комнату и создайте ключ.';
+ if(s.valid)renderQR(extraEntry,getState());
+}
+function extraRoomHelp(){const s=extraState(),list=document.getElementById('extra-room-help');list.replaceChildren();for(const t of GUIDE.roomSteps[s.p.id]){const li=node('li');linkifyParagraph(li,t.replace(/в поле[^.]*\./,'в поле новой комнаты ниже.'));list.append(li);}document.getElementById('extra-room').placeholder=s.p.example;}
+document.getElementById('extra-provider').addEventListener('change',()=>{const p=document.getElementById('extra-provider').value;document.getElementById('extra-instance').value=p+'-extra';extraRoomHelp();refreshExtra();});
+for(const id of ['extra-instance','extra-room','extra-key'])document.getElementById(id).addEventListener('input',refreshExtra);
+document.getElementById('extra-generate').addEventListener('click',()=>{try{document.getElementById('extra-key').value=randomKey();refreshExtra();}catch(e){toast(e.message);}});
+document.getElementById('extra-copy-command').addEventListener('click',()=>{const s=extraState();if(s.valid)copyText(s.command);});
+document.getElementById('extra-copy-uri').addEventListener('click',()=>{const s=extraState();if(s.valid)copyText(s.uri);});
+document.getElementById('extra-save-qr').addEventListener('click',()=>{const s=extraState();if(!s.valid)return;renderQR(extraEntry,getState());if(extraEntry.saveQR.disabled)return;const a=node('a');a.href=extraEntry.canvas.toDataURL('image/png');a.download='olcrtc-'+s.instance+'.png';document.body.append(a);a.click();a.remove();});
+extraRoomHelp();refreshExtra();
+
+
+for(const a of document.querySelectorAll('[data-guide-step]'))a.addEventListener('click',e=>{if(a.getAttribute('aria-disabled')==='true'){e.preventDefault();toast(selected.size?'Сначала заполните ссылки и ключи выбранных сервисов.':'Сначала выберите нужные сервисы.');document.getElementById(selected.size?'parameters':'selection').scrollIntoView({behavior:'smooth'});}});
+</script>
+</body>
+</html>

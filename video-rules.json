@@ -1,0 +1,7 @@
+{
+  "channel_id": "UCfKTWnvNx7mfXKoyrQqJdxQ",
+  "guides": {
+    "nginx": {"title_any": ["3x"], "description_any": ["nginx-guide/", "polesniesoveti12-guide/nginx.html"]},
+    "ghostlane": {"title_any": ["ghostlane", "olcrtc"], "description_any": []}
+  }
+}
