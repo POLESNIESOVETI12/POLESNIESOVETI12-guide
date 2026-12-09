@@ -2,7 +2,7 @@ window.GUIDE_VIDEOS = {
   "ghostlane": {
     "id": "HjcLvYIyhQ8",
     "thumbnail": "./assets/video-HjcLvYIyhQ8.jpg",
-    "title": "ОБХОД БЕЛЫХ СПИСКОВ через GhostLane  настройка с нуля в 2026"
+    "title": "БЕЛЫЕ СПИСКИ БОЛЬШЕ НЕ ПРОБЛЕМА? Настраиваем GhostLane"
   },
   "nginx": {
     "id": "wkFZxlmIiDI",
